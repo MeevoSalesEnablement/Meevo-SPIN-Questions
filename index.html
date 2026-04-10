@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Meevo Discovery & SPIN Question Bank</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#dde2e8;color:#2d3a45;min-height:100vh}
+.hdr{background:#fff;border-bottom:1px solid #c5ced6;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.hdr-left{display:flex;align-items:center;gap:12px}
+.hdr h1{font-size:16px;font-weight:600;color:#1a6b54}.hdr p{font-size:11px;color:#6b7a88}
+.srch{padding:8px 14px;border-radius:10px;border:1px solid #c5ced6;font-size:12px;width:300px;background:#eef2f6;color:#2d3a45;outline:none;font-family:inherit}.srch:focus{border-color:#1a6b54}
+.nav{background:#1a6b54;display:flex;overflow-x:auto}
+.nb{padding:11px 20px;font-size:12px;font-weight:500;color:rgba(255,255,255,.6);background:none;border:none;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;font-family:inherit}.nb:hover{color:#fff}.nb.a{font-weight:700;color:#fff;border-bottom-color:#fff;background:rgba(255,255,255,.08)}
+.mn{padding:20px 24px;max-width:1100px;margin:0 auto}
+.st{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.sc{background:#fff;border-radius:12px;padding:14px 18px;border:1px solid #c5ced6;flex:1;min-width:120}
+.sv{font-size:24px;font-weight:700;color:#1e2b35}.sl{font-size:10px;color:#6b7a88;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
+.cat-card{background:#fff;border-radius:14px;border:1px solid #c5ced6;margin-bottom:16px;overflow:hidden}
+.cat-hdr{padding:18px 20px;display:flex;align-items:center;gap:14px;cursor:pointer}.cat-hdr:hover{background:#f8fafb}
+.cat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.cat-ti{font-size:16px;font-weight:700;color:#1e2b35}
+.cat-goal{font-size:12px;color:#5a6b7a;margin-top:2px}
+.cat-count{margin-left:auto;text-align:center;flex-shrink:0}
+.cat-count-v{font-size:20px;font-weight:700;color:#1a6b54}.cat-count-l{font-size:9px;color:#6b7a88;text-transform:uppercase}
+.cat-body{border-top:1px solid #edf1f5;padding:0;display:none;background:#f8fafb}.cat-body.op{display:block}
+.q-item{padding:12px 20px;border-bottom:1px solid #edf1f5;display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#2d3a45;line-height:1.5}
+.q-item:last-child{border-bottom:none}
+.q-num{width:24px;height:24px;border-radius:6px;background:#edf1f5;color:#6b7a88;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.q-copy{margin-left:auto;padding:4px 10px;border-radius:6px;font-size:10px;font-weight:600;border:none;cursor:pointer;background:#edf1f5;color:#4a5968;font-family:inherit;flex-shrink:0;opacity:0;transition:opacity .15s}
+.q-item:hover .q-copy{opacity:1}
+.spin-card{background:#fff;border-radius:14px;border:1px solid #c5ced6;margin-bottom:16px;overflow:hidden}
+.spin-hdr{padding:18px 20px;cursor:pointer}.spin-hdr:hover{background:#f8fafb}
+.spin-topic{font-size:15px;font-weight:700;color:#1e2b35;margin-bottom:4px}
+.spin-body{border-top:1px solid #edf1f5;padding:16px 20px;display:none;background:#f8fafb}.spin-body.op{display:block}
+.spin-layer{margin-bottom:16px}
+.spin-layer:last-child{margin-bottom:0}
+.spin-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;padding:4px 12px;border-radius:8px;display:inline-block;color:#fff}
+.sl-problem{background:#2563a8}.sl-implication{background:#c4880d}.sl-impact{background:#b83b3b}
+.spin-q{padding:8px 0;font-size:13px;color:#2d3a45;line-height:1.5;border-bottom:1px solid #edf1f5}
+.spin-q:last-child{border-bottom:none}
+.model-card{background:#fff;border-radius:14px;padding:20px;border:1px solid #c5ced6;margin-bottom:16px}
+.model-card h3{font-size:15px;font-weight:700;color:#1e2b35;margin-bottom:10px}
+.model-step{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0f3f6}
+.model-step:last-child{border-bottom:none}
+.step-badge{padding:4px 10px;border-radius:8px;font-size:10px;font-weight:700;color:#fff;flex-shrink:0;min-width:80px;text-align:center}
+.ba-card{background:#fff;border-radius:14px;padding:20px;border:1px solid #c5ced6;margin-bottom:16px}
+.ba-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;color:#6b7a88}
+.ba-q{font-size:13px;color:#2d3a45;line-height:1.6;padding:6px 0}
+.ba-bad{background:#fde8e8;border-left:3px solid #b83b3b;padding:12px 16px;border-radius:0 10px 10px 0;margin-bottom:12px}
+.ba-good{background:#e2f5ec;border-left:3px solid #1a6b54;padding:12px 16px;border-radius:0 10px 10px 0}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.fb{padding:5px 12px;border-radius:16px;font-size:11px;border:none;cursor:pointer;font-family:inherit;font-weight:500}
+.fb.a{background:#1a6b54;color:#fff;font-weight:600}
+.fb:not(.a){background:#e4e9ee;color:#4a5968}
+.ft{text-align:center;padding:24px;color:#8494a2;font-size:11px}
+.hl{background:#fef3c7;border-radius:2px;padding:0 2px}
+</style>
+</head>
+<body>
+<div class="hdr">
+<div class="hdr-left">
+<svg width="100" height="30" viewBox="0 0 100 30"><rect width="100" height="30" rx="5" fill="#1a6b54"/><text x="50" y="20" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="13" font-weight="700" fill="#fff" letter-spacing="2">MEEVO</text></svg>
+<div><h1>Discovery & SPIN Question Bank</h1><p>100 Discovery Questions · 10 Prospect Challenges · 5 SPIN Topics · Questioning Framework</p></div>
+</div>
+<input class="srch" id="search" placeholder="Search questions, topics, keywords..." autocomplete="off"/>
+</div>
+<div class="nav" id="nav"></div>
+<div class="mn" id="main"></div>
+<div class="ft">Meevo Discovery & SPIN Question Bank · Sales Enablement 2026</div>
+
+<script>
+var CATS=[
+{id:1,icon:"📅",name:"Appointment Booking & Scheduling",goal:"Uncover inefficiencies, lost revenue, and operational friction",color:"#2563a8",qs:["How are you currently managing bookings across channels?","What percentage of your bookings come from online vs front desk?","Where do you see the most gaps in your schedule?","How often do you deal with no-shows or late cancellations?","What impact do those gaps have on your daily revenue?","How are you currently handling waitlists?","How easy is it for clients to rebook after an appointment?","What does your front desk team spend the most time on daily?","How do you manage double bookings or scheduling conflicts?","How far in advance are clients typically booking?","What's your busiest vs slowest time of day/week?","How do you optimize staff schedules based on demand?","Are there services that are harder to fill than others?","How do you currently handle last-minute openings?","What tools are you using for online booking today?","What do clients like—or complain about—when booking?","How mobile-friendly is your booking experience?","How do you manage multi-service or package bookings?","What would a 'perfect booking day' look like for you?","If you could improve one thing about scheduling, what would it be?"]},
+{id:2,icon:"👥",name:"Client Retention & Experience",goal:"Drive recurring revenue and loyalty",color:"#1a6b54",qs:["How do you currently track client retention?","What percentage of clients come back after their first visit?","How are you encouraging rebooking today?","What happens if a client doesn't return?","How do you stay in touch with clients between visits?","What role does personalization play in your client experience?","How do you track client preferences or history?","What's your strategy for lapsed clients?","How consistent is the guest experience across providers?","What feedback do you hear most often from clients?","How do you manage reviews and online reputation?","What does a 'loyal client' look like in your business?","How do you measure client satisfaction?","What promotions or loyalty programs are you using?","How effective are those programs?","How do you ensure clients feel valued—not just processed?","What's your biggest challenge with retention today?","How do staff contribute to client loyalty?","What would improving retention by 10–20% mean for your business?","If retention improved, where would you reinvest that growth?"]},
+{id:3,icon:"💰",name:"Revenue Growth & Profitability",goal:"Tie Meevo to financial outcomes",color:"#c4880d",qs:["What are your main revenue streams today?","How much revenue comes from services vs retail?","How do you track performance by provider?","What's your average ticket size?","How do you encourage add-ons or upgrades?","What's your approach to pricing strategy?","How often do you adjust pricing?","How do you measure profitability by service?","Where do you feel you're leaving money on the table?","How do you forecast revenue month to month?","What's your biggest revenue goal this year?","How confident are you in hitting that goal?","What KPIs do you look at regularly?","How do you track commission and incentives?","How do staff behaviors impact revenue performance?","What promotions have worked well (or not)?","How do you measure ROI on marketing efforts?","What's your biggest financial challenge today?","If you could unlock one new revenue stream, what would it be?","What would a 10–15% revenue lift mean for your business?"]},
+{id:4,icon:"⚙️",name:"Operations & Staff Management",goal:"Identify inefficiencies, burnout, and scalability issues",color:"#7c3aed",qs:["How many employees are you managing today?","How do you schedule and manage staff shifts?","What's your biggest operational headache day-to-day?","How much time do you spend on admin tasks weekly?","How do you onboard new employees?","What systems are you using to manage payroll?","How do you track staff performance?","What causes the most friction between front desk and providers?","How do you communicate with your team?","What's your current turnover rate?","How do you keep staff engaged and motivated?","What tools do managers rely on daily?","How do you handle last-minute call-outs?","What processes are still manual today?","How often do errors happen (booking, payroll, etc.)?","How do you ensure consistency across shifts or locations?","What would your team say is most frustrating?","How scalable are your current processes?","If you opened another location tomorrow, what would break?","What would 'running smoothly' actually look like?"]},
+{id:5,icon:"📊",name:"Reporting, Visibility & Growth Planning",goal:"Elevate conversation to strategic decision-making",color:"#b83b3b",qs:["What reports do you rely on most today?","How confident are you in your data accuracy?","How often are you reviewing business performance?","What metrics matter most to you?","How easy is it to get answers when you need them?","How do you track performance across locations (if applicable)?","What decisions are hardest to make today?","Where do you feel you lack visibility?","How do you identify trends in your business?","How do you measure marketing effectiveness?","What insights do you wish you had but don't?","How do you currently forecast growth?","How do you track client lifetime value?","What role does reporting play in your daily/weekly routine?","How do managers use data vs gut instinct?","How do you identify underperforming staff or services?","What would better visibility allow you to do differently?","How do you plan for expansion or new services?","What risks are hardest to predict today?","What would give you complete confidence in your decisions?"]}
+];
+
+var SPIN_TOPICS=[
+{id:1,topic:"No-Shows and Cancellations",layers:[
+{type:"Problem",qs:["How are you handling no-shows today?","How often is that happening?","Where is the current process falling short?"]},
+{type:"Implication",qs:["What does that do to the provider's day when those gaps open up?","How does that affect front desk workload?","What does that mean for revenue on an average week?"]},
+{type:"Impact",qs:["If you could reduce that by even 20–30%, what would that mean financially?","How would that change team morale or schedule predictability?","Is that important enough that it would move this higher on your priority list?"]}
+]},
+{id:2,topic:"Client Retention and Rebooking",layers:[
+{type:"Problem",qs:["How are you currently driving rebooking?","Where do clients tend to fall off?","What are you not getting from the current system?"]},
+{type:"Implication",qs:["What happens when clients do not rebook consistently?","How does that affect monthly predictability?","Does that force you to spend more on new client acquisition?"]},
+{type:"Impact",qs:["If retention improved, what would that mean for revenue stability?","Would that allow you to grow more confidently?","How valuable would it be to have a more predictable book each month?"]}
+]},
+{id:3,topic:"Reporting and Visibility",layers:[
+{type:"Problem",qs:["What are you using today for reporting?","What is hard to see quickly?","Where do you feel blind right now?"]},
+{type:"Implication",qs:["How does that affect decision-making?","What happens when you cannot see provider, service, or location performance clearly?","Does that slow down how quickly you can respond to issues?"]},
+{type:"Impact",qs:["If you had better visibility, what decisions would you make faster?","Would that help you improve staffing, marketing, or pricing decisions?","How important is that if you are trying to grow or protect margin?"]}
+]},
+{id:4,topic:"Staff Efficiency and Front Desk Workload",layers:[
+{type:"Problem",qs:["What does your front desk team spend too much time on right now?","Where are the manual tasks or bottlenecks?","What frustrates the team most?"]},
+{type:"Implication",qs:["How does that affect the guest experience?","Does it pull people away from revenue-generating activity?","What does it do to burnout or consistency?"]},
+{type:"Impact",qs:["If you could give that time back, where would it be reinvested?","Would that help the team serve more guests or provide a better experience?","How much would smoother operations matter to you personally?"]}
+]},
+{id:5,topic:"Growth / Multi-Location Consistency",layers:[
+{type:"Problem",qs:["As you grow, what becomes harder to manage?","Where do you see inconsistency today?","What feels hardest to control across locations or teams?"]},
+{type:"Implication",qs:["How does that affect reporting, accountability, or brand consistency?","What risks does that create as you scale?","Does it make growth feel harder than it should?"]},
+{type:"Impact",qs:["If you had tighter control and visibility, how would that change expansion plans?","Would that make you more confident opening or optimizing another location?","How strategic is that for the next 12 months?"]}
+]}
+];
+
+var PATTERN=[
+{step:"Start",color:"#6b7a88",qs:["Can you walk me through how you're handling that today?"]},
+{step:"Problem",color:"#2563a8",qs:["Where does that break down for your team?","What is most frustrating about that?"]},
+{step:"Implication",color:"#c4880d",qs:["What does that create downstream?","How does that affect revenue, staff efficiency, or client experience?"]},
+{step:"Impact",color:"#b83b3b",qs:["How important is it to solve?","What would change for the business if this improved?","What happens if nothing changes over the next 6–12 months?"]}
+];
+
+var CHALLENGES=[
+{id:1,challenge:"Poor Reporting & No Visibility Into Business Health",implicit:["Our reporting is a bit clunky","I don't really know my numbers unless I'm in the building"],implication:["When reporting is inconsistent, does that make it harder to track provider performance or make decisions quickly?","Has the lack of real-time data led to missed revenue targets or payroll surprises?"],explicit:["If you could see real-time dashboards from your phone showing revenue, provider productivity, and goal progress — how would that change the way you run your business?","What would it mean to have 150+ reports at your fingertips without building them yourself?"],solution:"150+ built-in reports, role-specific Smart Center dashboards, goal-setting for every provider, real-time analytics accessible anywhere"},
+{id:2,challenge:"Can't Track or Improve Frequency of Visit",implicit:["We want clients to come back more often but we don't really measure it","Rebooking is hit or miss"],implication:["If you don't know your current frequency of visit, how do you set targets or know if marketing is actually working?","What does it cost you in lost revenue when a client who used to come every 4 weeks stretches to every 8?"],explicit:["If you could see each provider's FOV, set rebook targets, and automatically trigger marketing to clients who are overdue — would that help you grow revenue without adding new clients?","What would it mean to have a Report Card that shows exactly where each provider stands?"],solution:"Frequency of Visit tracking, automated rebook reminders, provider Report Card, incentivized rebooking with client points, personalized marketing at scale"},
+{id:3,challenge:"No Goal-Setting or Provider Accountability",implicit:["I wish my stylists were more motivated","I can't tell who's performing and who's coasting"],implication:["If providers can't see their own numbers, how do you have performance conversations without it feeling subjective?","What happens to your top performers when they see others not pulling their weight and nothing changes?"],explicit:["If every provider had their own dashboard showing their targets, actual performance, and what they need to hit their goals — would that drive more accountability?","Would you value a system where you can set individual revenue and rebook goals and track them automatically?"],solution:"Individual provider goals and dashboards, Smart Centers by role, automated goal tracking, performance visibility for owners, managers, and providers"},
+{id:4,challenge:"Marketing Costs Extra or Doesn't Exist",implicit:["We're paying for a separate email tool","We don't really do much marketing — it's too complicated"],implication:["How much are you spending annually on third-party marketing tools on top of your software subscription?","If you're not staying in front of clients between visits, what does that do to your retention and rebooking rates?"],explicit:["If SMS and email marketing were included in your software at no extra cost — and you could send targeted campaigns based on visit history, services, and spend — would you use it?","What would it mean to automate your marketing instead of doing it manually or paying extra?"],solution:"SMS & email marketing included (competitors charge extra), automated campaigns, targeted messaging by client segment, two-way texting"},
+{id:5,challenge:"Inventory Is a Manual Headache",implicit:["Inventory is a nightmare","We're always running out of stuff or over-ordering"],implication:["When you run out of a key product during a busy weekend, what does that do to your revenue and client experience?","How many hours per week does someone spend manually counting and reordering inventory?"],explicit:["If your system could automatically track stock levels, recommend reorders, and alert you before you run out — how much time and money would that save?","Would you want checkout prompts that recommend products to clients based on their service?"],solution:"Automated inventory tracking, smart reorder notifications, checkout product recommendations, inventory reports, streamlined for salons and medspas"},
+{id:6,challenge:"Software Downtime & Unreliable Support",implicit:["Our system goes down sometimes and it's a mess","When we have an issue, we can't get anyone on the phone"],implication:["When your system goes down during a Saturday rush, what does that cost you in lost transactions, double-bookings, and frustrated clients?","How does waiting 24-48 hours for a support ticket response impact your day-to-day operations?"],explicit:["If you had a system with zero outage history and US-based phone support where you can talk to a human immediately — would that give you peace of mind?","What would it mean to pick up the phone and have your issue resolved in minutes instead of days?"],solution:"Zero outage history, US-based phone support team, immediate human access (Zenoti = tickets only, GlossGenius = voicemail only, MindBody = slow)"},
+{id:7,challenge:"Hidden Fees & Unclear Pricing",implicit:["I feel like I'm nickel-and-dimed every month","I don't actually know what I'm paying for"],implication:["When you add up booking fees, transaction rates, marketing add-ons, and per-user charges — do you actually know your true monthly cost?","Has the lack of pricing transparency ever led to budget surprises or made it hard to plan?"],explicit:["If you could see your total cost upfront with no surprises — marketing included, competitive transaction rates, no per-booking fees — would that change how you evaluate software?","What would it mean to know exactly what you're investing every month?"],solution:"Transparent pricing, marketing included, competitive MeevoPay transaction rates (.01), no per-booking fees, negotiable custom rates"},
+{id:8,challenge:"Online Booking Creates Confusion",implicit:["Clients complain about booking online","Our online booking doesn't match what's actually available"],implication:["When online booking creates double-bookings or shows wrong availability, what does that do to client trust and your front desk workload?","How many phone calls does your front desk handle daily just because clients can't book properly online?"],explicit:["If your online booking was real-time accurate, mobile-friendly, and reduced phone volume by 40-50% — would that free up your front desk for higher-value tasks?","Would you value a system where clients can book, reschedule, and manage deposits without calling?"],solution:"Real-time online booking, mobile-optimized, deposits and cancellation policies built in, waitlist management, couples booking"},
+{id:9,challenge:"No Online Presence Management or Review Tracking",implicit:["We don't really manage our online reputation","Our Google listing is probably out of date"],implication:["If a potential new client Googles your salon and finds outdated hours or no recent reviews, what does that do to their likelihood of booking?","How much new business are you losing because your online presence isn't actively managed?"],explicit:["If you could schedule social posts, sync your business info across all directories, and monitor and respond to reviews from one dashboard — would you use that?","What would it mean to manage your entire online presence without leaving your salon software?"],solution:"Online Presence Management: social posting, directory syncing, review monitoring and response, all built into Meevo at no extra cost"},
+{id:10,challenge:"Painful Onboarding or Fear of Switching",implicit:["We've been with our system for years — switching sounds terrible","Last time we switched software it was a disaster"],implication:["If fear of switching is keeping you on a system that's costing you money or holding back growth, what's the long-term cost of staying?","What did the last transition get wrong that made it so painful?"],explicit:["If Meevo handled your entire data conversion for free, gave you a dedicated onboarding specialist, and offered 3 months free to get comfortable — would that remove the switching risk?","What would it take for you to feel confident that a transition would go smoothly?"],solution:"Free data conversion ($500+ value), dedicated onboarding specialist, 3 months free, structured implementation timeline, 40+ years of industry experience"}
+];
+
+var V="discovery",catFilter="all";
+
+function rNav(){var h="";
+[{v:"discovery",l:"Discovery Questions"},{v:"challenges",l:"Top 10 Challenges"},{v:"spin",l:"SPIN Deep-Dives"},{v:"framework",l:"Questioning Framework"},{v:"examples",l:"Before & After"}].forEach(function(t){
+h+='<button class="nb'+(V===t.v?" a":"")+'" onclick="V=\''+t.v+'\';render()">'+t.l+'</button>'});
+document.getElementById("nav").innerHTML=h}
+
+function highlight(text,q){
+if(!q||q.length<2)return text;
+var re=new RegExp("("+q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+return text.replace(re,'<span class="hl">$1</span>')
+}
+
+function rDiscovery(){
+var q=document.getElementById("search").value.trim().toLowerCase();
+var totalQ=CATS.reduce(function(s,c){return s+c.qs.length},0);
+var h='<div class="st"><div class="sc"><div class="sv">'+totalQ+'</div><div class="sl">Total Questions</div></div><div class="sc"><div class="sv">'+CATS.length+'</div><div class="sl">Categories</div></div><div class="sc"><div class="sv">20</div><div class="sl">Per Category</div></div></div>';
+h+='<div class="flt"><button class="fb'+(catFilter==="all"?" a":"")+'" onclick="catFilter=\'all\';render()">All Categories</button>';
+CATS.forEach(function(c){h+='<button class="fb'+(catFilter===c.id?" a":"")+'" onclick="catFilter='+c.id+';render()">'+c.icon+' '+c.name.split("&")[0].trim()+'</button>'});
+h+='</div>';
+var filtered=catFilter==="all"?CATS:CATS.filter(function(c){return c.id===catFilter});
+filtered.forEach(function(c){
+var qs=c.qs;
+if(q.length>=2)qs=qs.filter(function(x){return x.toLowerCase().indexOf(q)>=0});
+if(q.length>=2&&!qs.length)return;
+h+='<div class="cat-card"><div class="cat-hdr" onclick="tog(\'cat-'+c.id+'\')"><div class="cat-icon" style="background:'+c.color+'15;color:'+c.color+'">'+c.icon+'</div><div style="flex:1"><div class="cat-ti">'+c.name+'</div><div class="cat-goal">Goal: '+c.goal+'</div></div><div class="cat-count"><div class="cat-count-v" style="color:'+c.color+'">'+qs.length+'</div><div class="cat-count-l">Questions</div></div></div>';
+h+='<div class="cat-body" id="cat-'+c.id+'">';
+qs.forEach(function(question,i){
+h+='<div class="q-item"><div class="q-num">'+(i+1)+'</div><div style="flex:1">'+highlight(question,q)+'</div><button class="q-copy" onclick="event.stopPropagation();copyQ(this,\''+question.replace(/'/g,"\\'").replace(/"/g,"&quot;")+'\')">Copy</button></div>'});
+h+='</div></div>'});
+if(q.length>=2){var total=0;filtered.forEach(function(c){total+=c.qs.filter(function(x){return x.toLowerCase().indexOf(q)>=0}).length});
+if(total===0)h+='<div style="text-align:center;padding:40px;color:#8494a2">No questions matching "'+q+'"</div>'}
+return h}
+
+function rChallenges(){
+var q=document.getElementById("search").value.trim().toLowerCase();
+var h='<div class="st"><div class="sc"><div class="sv">10</div><div class="sl">Top Challenges</div></div><div class="sc"><div class="sv">4</div><div class="sl">Layers Each</div></div><div class="sc"><div class="sv">Implicit → Implication → Explicit → Solution</div><div class="sl">Progression</div></div></div>';
+h+='<div style="background:#fff;border-radius:14px;padding:16px 20px;border:1px solid #c5ced6;margin-bottom:20px;display:flex;gap:16px;flex-wrap:wrap;font-size:11px"><div style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#fde8e8;border:1px solid #e8a0a0"></span><strong>Implicit Need</strong> — Surface frustrations</div><div style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#fef8e8;border:1px solid #e8d49a"></span><strong>Implication</strong> — Downstream business impact</div><div style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#e2f5ec;border:1px solid #a0d8b8"></span><strong>Explicit Need</strong> — Desired outcome</div><div style="display:flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:3px;background:#e8f0fe;border:1px solid #a0b8e0"></span><strong>Meevo Solution</strong> — Feature that solves it</div></div>';
+CHALLENGES.forEach(function(c){
+var match=true;
+if(q.length>=2){match=c.challenge.toLowerCase().indexOf(q)>=0||c.implicit.some(function(x){return x.toLowerCase().indexOf(q)>=0})||c.implication.some(function(x){return x.toLowerCase().indexOf(q)>=0})||c.explicit.some(function(x){return x.toLowerCase().indexOf(q)>=0})||c.solution.toLowerCase().indexOf(q)>=0}
+if(!match)return;
+h+='<div style="background:#fff;border-radius:14px;border:1px solid #c5ced6;margin-bottom:16px;overflow:hidden">';
+h+='<div style="padding:18px 20px;cursor:pointer" onclick="tog(\'ch-'+c.id+'\')">';
+h+='<div style="display:flex;align-items:center;gap:12px"><div style="width:36px;height:36px;border-radius:10px;background:#1a6b54;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0">'+c.id+'</div><div style="flex:1"><div style="font-size:15px;font-weight:700;color:#1e2b35">'+highlight(c.challenge,q)+'</div></div><div style="font-size:11px;color:#6b7a88">Click to expand</div></div></div>';
+h+='<div id="ch-'+c.id+'" style="display:none;border-top:1px solid #edf1f5">';
+// Implicit
+h+='<div style="padding:14px 20px;background:#fde8e8"><div style="font-size:10px;font-weight:700;color:#b83b3b;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Implicit Need — What They Say</div>';
+c.implicit.forEach(function(x){h+='<div style="font-size:13px;color:#5a2020;padding:4px 0;line-height:1.5;font-style:italic">"'+highlight(x,q)+'"</div>'});
+h+='</div>';
+// Implication
+h+='<div style="padding:14px 20px;background:#fef8e8"><div style="font-size:10px;font-weight:700;color:#8a6d1b;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Implication Questions — Dig Deeper</div>';
+c.implication.forEach(function(x){h+='<div style="font-size:13px;color:#5a4a10;padding:6px 0;line-height:1.5">"'+highlight(x,q)+'"</div>'});
+h+='</div>';
+// Explicit
+h+='<div style="padding:14px 20px;background:#e2f5ec"><div style="font-size:10px;font-weight:700;color:#0f5240;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Explicit Need Questions — Surface the Want</div>';
+c.explicit.forEach(function(x){h+='<div style="font-size:13px;color:#0a3a2a;padding:6px 0;line-height:1.5">"'+highlight(x,q)+'"</div>'});
+h+='</div>';
+// Solution
+h+='<div style="padding:14px 20px;background:#e8f0fe"><div style="font-size:10px;font-weight:700;color:#1e3a6f;text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px">Meevo Solution</div>';
+h+='<div style="font-size:13px;color:#1a2d50;line-height:1.6">'+highlight(c.solution,q)+'</div>';
+h+='</div>';
+h+='</div></div>'});
+if(q.length>=2&&!CHALLENGES.some(function(c){return c.challenge.toLowerCase().indexOf(q)>=0||c.solution.toLowerCase().indexOf(q)>=0}))h+='<div style="text-align:center;padding:40px;color:#8494a2">No challenges matching "'+q+'"</div>';
+return h}
+
+function rSpin(){
+var q=document.getElementById("search").value.trim().toLowerCase();
+var h='<div class="st"><div class="sc"><div class="sv">'+SPIN_TOPICS.length+'</div><div class="sl">Topics</div></div><div class="sc"><div class="sv">3</div><div class="sl">Layers Each</div></div><div class="sc"><div class="sv">Problem → Implication → Impact</div><div class="sl">Progression</div></div></div>';
+h+='<div style="background:#fff;border-radius:14px;padding:18px 20px;border:1px solid #c5ced6;margin-bottom:20px"><div style="font-size:14px;font-weight:700;color:#1a6b54;margin-bottom:6px">The SPIN Model</div><div style="font-size:12px;color:#4a5968;line-height:1.8"><strong>Layer 1 — Problem:</strong> What is not working?<br><strong>Layer 2 — Implication:</strong> What does that cause operationally, financially, or emotionally?<br><strong>Layer 3 — Impact / Need-Payoff:</strong> Why does that matter enough to change?</div></div>';
+SPIN_TOPICS.forEach(function(t){
+var match=true;
+if(q.length>=2){match=t.topic.toLowerCase().indexOf(q)>=0||t.layers.some(function(l){return l.qs.some(function(x){return x.toLowerCase().indexOf(q)>=0})})}
+if(!match)return;
+h+='<div class="spin-card"><div class="spin-hdr" onclick="tog(\'sp-'+t.id+'\')"><div class="spin-topic">'+highlight(t.topic,q)+'</div><div style="font-size:11px;color:#6b7a88">'+t.layers.reduce(function(s,l){return s+l.qs.length},0)+' questions across 3 layers</div></div>';
+h+='<div class="spin-body" id="sp-'+t.id+'">';
+t.layers.forEach(function(l){
+var lc=l.type==="Problem"?"sl-problem":l.type==="Implication"?"sl-implication":"sl-impact";
+h+='<div class="spin-layer"><div class="spin-label '+lc+'">'+l.type+'</div>';
+l.qs.forEach(function(question){h+='<div class="spin-q">'+highlight(question,q)+'</div>'});
+h+='</div>'});
+h+='</div></div>'});
+return h}
+
+function rFramework(){
+var h='<div class="model-card"><h3>Universal Questioning Pattern</h3><div style="font-size:12px;color:#5a6b7a;margin-bottom:16px;line-height:1.6">Use this sequence on almost any Meevo topic. A good rep does not stop at the surface — they progress through to impact.</div>';
+PATTERN.forEach(function(p){
+h+='<div class="model-step"><div class="step-badge" style="background:'+p.color+'">'+p.step+'</div><div style="flex:1">';
+p.qs.forEach(function(q){h+='<div style="font-size:13px;color:#2d3a45;padding:4px 0;line-height:1.5">"'+q+'"</div>'});
+h+='</div></div>'});
+h+='</div>';
+h+='<div class="model-card" style="border-left:4px solid #b83b3b"><h3 style="color:#b83b3b">Common Mistake: Stopping at the Surface</h3><div style="font-size:12px;color:#5a6b7a;margin-bottom:12px;line-height:1.6">AE feedback shows reps are identifying the problem but not progressing into implication and impact. Urgency and value are being left on the table.</div><div style="font-size:13px;color:#2d3a45;line-height:1.8"><strong>Too shallow:</strong><br>"We struggle with no-shows."<br><br><strong>A strong rep goes to:</strong><br>"How often?"<br>"What does that create for revenue, staff utilization, and guest experience?"<br>"If that improved, what would it mean for the business?"</div></div>';
+h+='<div class="model-card"><h3>Key Principle</h3><div style="font-size:13px;color:#2d3a45;line-height:1.8">Discovery should uncover the <strong>why</strong> behind the issue — usually tied to <strong>time or money</strong> — and then <strong>quantify it</strong>.<br><br>Move beyond surface questions into:<br>• <strong>Business drivers</strong><br>• <strong>Risks</strong><br>• <strong>Financial impact</strong><br>• <strong>Value of change</strong></div></div>';
+return h}
+
+function rExamples(){
+var h='<div style="font-size:16px;font-weight:700;color:#1e2b35;margin-bottom:16px">Before & After: Surface vs Deep Discovery</div>';
+h+='<div class="ba-card"><div style="font-size:14px;font-weight:700;color:#1e2b35;margin-bottom:12px">Example: Booking & Rebooking</div>';
+h+='<div class="ba-label" style="color:#b83b3b">❌ Too Shallow</div><div class="ba-bad"><div class="ba-q">"How are you handling bookings today?"</div><div class="ba-q">"What system are you using?"</div><div class="ba-q">"Are there any issues?"</div><div style="font-size:11px;color:#7a2222;margin-top:6px">Gets information, but not urgency.</div></div>';
+h+='<div class="ba-label" style="color:#1a6b54">✓ Much Better</div><div class="ba-good"><div class="ba-q">"How are you handling bookings and rebooking today?"</div><div class="ba-q">"Where does the current setup fall short for your team?"</div><div class="ba-q">"What impact does that have on revenue, staff efficiency, or guest experience?"</div><div class="ba-q">"If that improved, what would it mean for the business?"</div><div style="font-size:11px;color:#0f5240;margin-top:6px">Much closer to the SPIN progression Meevo wants reps to use.</div></div></div>';
+
+h+='<div class="ba-card"><div style="font-size:14px;font-weight:700;color:#1e2b35;margin-bottom:12px">Example: No-Shows</div>';
+h+='<div class="ba-label" style="color:#b83b3b">❌ Surface Only</div><div class="ba-bad"><div class="ba-q">"Do you have issues with no-shows?"</div><div style="font-size:11px;color:#7a2222;margin-top:6px">Yes/no answer. Dead end.</div></div>';
+h+='<div class="ba-label" style="color:#1a6b54">✓ Full SPIN Progression</div><div class="ba-good"><div class="ba-q"><strong>Problem:</strong> "How often are no-shows happening? Where does the current process fall short?"</div><div class="ba-q"><strong>Implication:</strong> "What does that do to the provider\'s day? What does it mean for revenue weekly?"</div><div class="ba-q"><strong>Impact:</strong> "If you reduced that by 20–30%, what would that mean financially? How would that change team morale?"</div></div></div>';
+
+h+='<div class="ba-card"><div style="font-size:14px;font-weight:700;color:#1e2b35;margin-bottom:12px">Example: Reporting</div>';
+h+='<div class="ba-label" style="color:#b83b3b">❌ Surface Only</div><div class="ba-bad"><div class="ba-q">"What reports do you run?"</div></div>';
+h+='<div class="ba-label" style="color:#1a6b54">✓ Full SPIN Progression</div><div class="ba-good"><div class="ba-q"><strong>Problem:</strong> "What\'s hard to see quickly? Where do you feel blind?"</div><div class="ba-q"><strong>Implication:</strong> "How does that affect decision-making? Does it slow your response to issues?"</div><div class="ba-q"><strong>Impact:</strong> "If you had better visibility, what decisions would you make faster? How important is that for protecting margin?"</div></div></div>';
+
+h+='<div class="ba-card"><div style="font-size:14px;font-weight:700;color:#1e2b35;margin-bottom:12px">Example: Growth & Multi-Location</div>';
+h+='<div class="ba-label" style="color:#b83b3b">❌ Surface Only</div><div class="ba-bad"><div class="ba-q">"Are you planning to grow?"</div></div>';
+h+='<div class="ba-label" style="color:#1a6b54">✓ Full SPIN Progression</div><div class="ba-good"><div class="ba-q"><strong>Problem:</strong> "As you grow, what becomes harder to manage? Where is inconsistency showing up?"</div><div class="ba-q"><strong>Implication:</strong> "What risks does that create as you scale? Does it make growth feel harder than it should?"</div><div class="ba-q"><strong>Impact:</strong> "If you had tighter control, how would that change expansion plans? How strategic is that for the next 12 months?"</div></div></div>';
+return h}
+
+function render(){
+rNav();
+var m=document.getElementById("main");
+if(V==="discovery")m.innerHTML=rDiscovery();
+else if(V==="challenges")m.innerHTML=rChallenges();
+else if(V==="spin")m.innerHTML=rSpin();
+else if(V==="framework")m.innerHTML=rFramework();
+else if(V==="examples")m.innerHTML=rExamples()
+}
+
+function tog(id){var el=document.getElementById(id);if(el){if(el.classList.contains("op")){el.classList.remove("op");el.style.display="none"}else{el.classList.add("op");el.style.display="block"}}}
+function copyQ(btn,text){
+navigator.clipboard.writeText(text).then(function(){btn.textContent="Copied!";setTimeout(function(){btn.textContent="Copy"},1500)}).catch(function(){})
+}
+
+document.getElementById("search").addEventListener("input",function(){render()});
+render();
+</script>
+</body>
+</html>
